@@ -527,7 +527,7 @@ export default function ConfigPanel() {
                 </div>
                 <Slider min={8} max={120} step={2}
                   value={[activeElement.fontSize ?? 16]}
-                  onValueChange={([v]) => updateEl({ fontSize: v })} />
+                  onValueChange={(v) => updateEl({ fontSize: Array.isArray(v) ? v[0] : v })} />
               </div>
 
               <div className="space-y-1.5">
@@ -563,7 +563,7 @@ export default function ConfigPanel() {
                 </div>
                 <Slider min={32} max={400} step={8}
                   value={[activeElement.width]}
-                  onValueChange={([v]) => updateEl({ width: v, height: v })} />
+                  onValueChange={(v) => { const n = Array.isArray(v) ? v[0] : v; updateEl({ width: n, height: n }); }} />
               </div>
 
               <div className="space-y-1.5">
@@ -587,7 +587,7 @@ export default function ConfigPanel() {
                 </div>
                 <Slider min={0.1} max={1} step={0.05}
                   value={[activeElement.opacity]}
-                  onValueChange={([v]) => updateEl({ opacity: v })} />
+                  onValueChange={(v) => updateEl({ opacity: Array.isArray(v) ? v[0] : v })} />
               </div>
 
               <button
@@ -631,7 +631,7 @@ export default function ConfigPanel() {
                 </div>
                 <Slider min={0.05} max={1} step={0.05}
                   value={[activeElement.opacity]}
-                  onValueChange={([v]) => updateEl({ opacity: v })} />
+                  onValueChange={(v) => updateEl({ opacity: Array.isArray(v) ? v[0] : v })} />
               </div>
               <p className="text-[10px] text-muted-foreground text-center pt-1">
                 Click empty area on slide to deselect

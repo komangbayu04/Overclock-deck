@@ -45,9 +45,8 @@ export default function BackgroundsPage() {
             />
           </div>
           <ToggleGroup
-            type="single"
-            value={category}
-            onValueChange={(v) => v && setCategory(v)}
+            value={[category]}
+            onValueChange={(v) => v.length > 0 && setCategory(v[v.length - 1])}
             className="flex-wrap justify-start gap-1"
           >
             {CATEGORIES.map((cat) => (

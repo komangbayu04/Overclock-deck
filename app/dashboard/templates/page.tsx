@@ -35,9 +35,8 @@ export default function TemplatesPage() {
       </div>
 
       <ToggleGroup
-        type="single"
-        value={type}
-        onValueChange={(v) => v && setType(v)}
+        value={[type]}
+        onValueChange={(v) => v.length > 0 && setType(v[v.length - 1])}
         className="flex-wrap justify-start gap-1"
       >
         {TYPES.map((t) => (

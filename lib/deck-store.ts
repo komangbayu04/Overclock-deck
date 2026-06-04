@@ -1,7 +1,6 @@
 "use client";
 
 import { create } from "zustand";
-import { temporal } from "zundo";
 
 export type ElementType = "text" | "image" | "icon" | "shape";
 
