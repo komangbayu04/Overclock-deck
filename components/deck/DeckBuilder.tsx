@@ -26,16 +26,23 @@ export default function DeckBuilder() {
   const {
     deckName, setDeckName, slides, activeSlideId,
     setActiveSlide, isSaved, isSaving, markSaved, markSaving,
+    loadTemplate,
   } = useDeckStore();
 
   const [leaveDialogOpen, setLeaveDialogOpen] = useState(false);
 
-  // Auto-select first slide on mount
+  // Reset to a fresh blank slide every time the builder is opened.
+  // This guarantees ConfigPanel always shows "Choose Slide Template" first.
   useEffect(() => {
-    if (!activeSlideId && slides.length > 0) {
-      setActiveSlide(slides[0].id);
-    }
-  }, [activeSlideId, slides, setActiveSlide]);
+    const blankSlide = {
+      id: crypto.randomUUID(),
+      layout: "blank" as const,
+      background: "#0A0A0A",
+      elements: [] as [],
+    };
+    loadTemplate([blankSlide], "Untitled Deck");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // intentionally runs only on mount
 
   const handleSave = () => {
     markSaving();
